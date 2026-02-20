@@ -144,22 +144,52 @@
     @empty
     <p>Массив пустой</p>
     @endforelse
+    <p>Индекс</p>
     <ul>
     @foreach ($users as $elem)
 	<li>{{ $loop->index }} {{ $elem }}</li>
     @endforeach
     </ul>
+    <p>Итерация</p>
     <ul>
     @foreach ($users as $elem)
-	<li>{{ $loop->index+1 }} {{ $elem }}</li>
+	<li>{{ $loop->iteration }} {{ $elem }}</li>
     @endforeach
     </ul>
+    <p>Класс li first и last</p>
     @foreach ($users as $elem)
-	<li>@if($loop->first)
-        {{ $loop->index+1 }} 
-        {{ $elem }}
-    </li>
+    @if($loop->first)
+    Первая итерация
+	<li class="first">{{ $loop->iteration }} {{ $elem }}</li>
+    @elseif($loop->last)
+    Последняя итерация
+    <li class="last">{{ $loop->iteration }} {{ $elem }}</li>
+    @else
+    Между
+    <li>{{ $loop->iteration }} {{ $elem }}</li>
+    @endif
     @endforeach
     </ul>
+    <p>break при 0</p>
+    @foreach ($NumMas as $item)
+    @if($item==0)
+    @break
+    @else
+    <p>{{$item}}</p>
+    @endif
+    @endforeach
+    <p>Пропуск 0</p>
+    <ul>
+    @foreach ($NumMas as $item)
+    @if($item==0)
+    @else
+    <li>{{$item}}</li>
+    @endif
+    @endforeach
+    </ul>
+    <p>От 1 до 10</p>
+    @for($i=1;$i<=10;$i++)
+    <p>{{$i}}</p>
+    @endfor
 </body>
 </html>

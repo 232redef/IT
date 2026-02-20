@@ -69,6 +69,8 @@ class Task5 extends Controller
             'user3'
         ];
 
+        $NumMas = [1, 2, 3, 0, 5, 6];
+
         return view('task', [
             'name' => $name,
             'age' => $age,
@@ -92,6 +94,7 @@ class Task5 extends Controller
             'twomas' => $twomas,
             'employees' => $employees,
             'users' => $users,
+            'NumMas' => $NumMas,
         ]);
     }
 }
