@@ -15,8 +15,11 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('lastname');
+            $table->integer('age')->nullable();
             $table->date('godrozdenia');
             $table->date('userdatecreate');
+            $table->string('email')->comment('user@mail.com');
+            $table->decimal('salary')->default('0.0');
         });
     }
 
