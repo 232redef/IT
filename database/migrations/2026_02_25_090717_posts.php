@@ -11,15 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('users', function (Blueprint $table){
+        Schema::create('posts', function (Blueprint $table){
             $table->id();
-            $table->string('name');
-            $table->string('lastname');
-            $table->integer('age')->nullable();
-            $table->date('godrozdenia');
-            $table->date('userdatecreate');
-            $table->string('email')->comment('user@mail.com');
-            $table->decimal('salary')->default('0.0');
+            $table->string('title');
+            $table->string('slug');
+            $table->integer('likes');
+            $table->dateTime('created_at');
+            $table->dateTime('updated_at');
         });
     }
 

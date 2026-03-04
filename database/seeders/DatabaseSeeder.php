@@ -26,6 +26,5 @@ class DatabaseSeeder extends Seeder
         DB::create('domains')->insert([
 			'name' => Str::random(10).'com',
 		]);
-
     }
 }
