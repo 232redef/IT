@@ -8,5 +8,5 @@ use App\Http\Controllers\UserController;
 
 Route::get('/task5', [Task5::class, 'show1']);
 Route::get('/task6', [Collections::class, 'collection']);
-Route::get('/PostController',[PostController::class,'show']);
-Route::get('/UserController',[UserController::class,'show']);
+Route::get('/PostController', [PostController::class, 'show']);
+Route::get('/UserController', [UserController::class, 'show']);
