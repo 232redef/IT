@@ -9,10 +9,12 @@ class UserController extends Controller
 	public function show()
 	{
 		$users = DB::table('users')
-		->select('*', 'email as user_email')
-		->whereNotIn('id',[1,2,3,5])
+		->leftJoin('cities','cities.id','=','users.id')
+		->select('cities.name', '')
 		->get();
 		
-		return view('user.show', ['users' => $users]);
+		dump($users);
+		
+		//return view('user.show', ['users' => $users]);
 	}
 }
