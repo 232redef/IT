@@ -8,8 +8,11 @@ class UserController extends Controller
 {
 	public function show()
 	{
-		$users = DB::table('users')->select('name', 'email as user_email')->where('age', '>', '30')->get();
-		$users = DB::table('users')->select('*', 'email as user_email');
+		$users = DB::table('users')
+		->select('*', 'email as user_email')
+		->whereIn('id',[1,2,3,5])
+		->get();
+		
 		return view('user.show', ['users' => $users]);
 	}
 }
