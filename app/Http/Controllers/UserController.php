@@ -10,7 +10,7 @@ class UserController extends Controller
 	{
 		$users = DB::table('users')
 		->select('*', 'email as user_email')
-		->whereIn('id',[1,2,3,5])
+		->whereNotIn('id',[1,2,3,5])
 		->get();
 		
 		return view('user.show', ['users' => $users]);
