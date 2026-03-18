@@ -6,7 +6,22 @@ use App\Http\Controllers\Collections;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\UserController;
 
+use App\Models\Posts;
+
 Route::get('/task5', [Task5::class, 'show1']);
+
 Route::get('/task6', [Collections::class, 'collection']);
-Route::get('/PostController', [PostController::class, 'show']);
+
 Route::get('/UserController', [UserController::class, 'show']);
+
+Route::get('/PostController', [PostController::class, 'show']);
+
+Route::get('/PostController/all',[PostController::class,'getAll']);
+
+Route::get('/PostController/all/html',[PostController::class,'getAllHtmlTable']);
+
+Route::get('/PostController/find/mass',[PostController::class,'FindMass']);
+
+Route::get('/PostController/find/{id}',[PostController::class,'GetOne']);
+
+Route::get('/PostController/where/first',[PostController::class,'WhereFirst']);
