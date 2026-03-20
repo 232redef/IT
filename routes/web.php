@@ -16,7 +16,7 @@ Route::get('/UserController', [UserController::class, 'show']);
 
 Route::get('/PostController', [PostController::class, 'show']);
 
-Route::get('/PostController/all',[PostController::class,'getAll']);
+Route::get('/PostController/{id}',[PostController::class,'getAll']);
 
 Route::get('/PostController/all/html',[PostController::class,'getAllHtmlTable']);
 
@@ -25,3 +25,7 @@ Route::get('/PostController/find/mass',[PostController::class,'FindMass']);
 Route::get('/PostController/find/{id}',[PostController::class,'GetOne']);
 
 Route::get('/PostController/where/first',[PostController::class,'WhereFirst']);
+
+Route::get('/PostController/all/OrderBy/{order?}/{dir?}',[PostController::class,'orderBy']);
+
+Route::get('/PostController/post/new',[PostController::class,'newPost']);

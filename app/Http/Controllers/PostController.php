@@ -13,11 +13,12 @@ class PostController extends Controller
 		return view('post.show', ['posts' => $posts]);
 	}
 
-	public function getAll()
+	public function getAll($id)
 	{
-		$posts =Posts::all();
+		$posts =Posts::findOrFail($id);
+		dd($posts);
 		
-		return view('post.show', ['postsTable' => $posts]);
+		//return view('post.show', ['postsTable' => $posts]);
 		//return view('post.show', ['posts' => $posts]);
 	}
 
@@ -48,4 +49,21 @@ class PostController extends Controller
 		
 		dd($posts);
 	}
+
+	public function orderBy($order='date', $dir = 'desc')
+	{
+		$posts=Posts::orderBy($order, $dir)->get();
+		
+		
+		dd($posts);
+		
+		//return view('post.show', ['posts' => $posts]);
+	}
+
+	public function newPost()
+	{
+		$posts=Posts::all();
+		return view('post.newPost', ['posts' => $posts]);
+	}
+	
 }
