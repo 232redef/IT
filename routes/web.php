@@ -29,3 +29,6 @@ Route::get('/PostController/where/first',[PostController::class,'WhereFirst']);
 Route::get('/PostController/all/OrderBy/{order?}/{dir?}',[PostController::class,'orderBy']);
 
 Route::get('/PostController/post/new',[PostController::class,'newPost']);
+Route::post('/PostController/post/new',[PostController::class,'newPost']);
+
+Route::match(['get', 'post'], '/PostController/post/find/{id}',[PostController::class,'findID']);

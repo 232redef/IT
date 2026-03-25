@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\DB;
 use App\Models\Posts;
+use Illuminate\Http\Request;
+
 
 class PostController extends Controller
 {
@@ -60,10 +62,38 @@ class PostController extends Controller
 		//return view('post.show', ['posts' => $posts]);
 	}
 
-	public function newPost()
+	public function newPost(Request $request)
 	{
-		$posts=Posts::all();
-		return view('post.newPost', ['posts' => $posts]);
+		
+		if ($request->has('submit')) {
+			$post= new \App\Models\Posts();
+				$post->title = $request->title;
+				$post->desc  = $request->desc;
+				$post->date  = $request->date;
+				$post->text  = $request->text;
+				
+				$post->save();
+			}	
+			
+		return view('post.newPost');
+	}
+
+	public function findID(Request $request, $id)
+	{
+		$post = Posts::find($id);
+		
+		
+		if ($request->has('submit')) {
+			
+				$post->title = $request->title;
+				$post->desc  = $request->desc;
+				$post->date  = $request->date;
+				$post->text  = $request->text;
+				
+				$post->save();
+			}	
+			
+		return view('post.findPost', ['post' => $post]);
 	}
 	
 }

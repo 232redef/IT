@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Posts extends Model
 {
   protected $table = 'posts';
+
+  protected $fillable = ['title', 'desc', 'text', 'date'];
   
   public $timestamps = false;
 }
