@@ -12,6 +12,5 @@
 	<textarea name="text">{{$post->text}}</textarea><br>
 	<input name="submit" type="submit">
     </form>
-    {{dd($post)}}
-
+    {{dump($post)}}
 </x-layout>

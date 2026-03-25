@@ -18,7 +18,7 @@ class PostController extends Controller
 	public function getAll($id)
 	{
 		$posts =Posts::findOrFail($id);
-		dd($posts);
+		
 		
 		//return view('post.show', ['postsTable' => $posts]);
 		//return view('post.show', ['posts' => $posts]);
@@ -26,6 +26,7 @@ class PostController extends Controller
 
 	public function getAllHtmlTable()
 	{
+		
 		$posts =Posts::all();
 
 		return view('post.show', ['postsTable' => $posts]);
@@ -62,7 +63,17 @@ class PostController extends Controller
 		//return view('post.show', ['posts' => $posts]);
 	}
 
+
+
+
+
 	public function newPost(Request $request)
+	{
+			
+		return view('post.newPost');
+	}
+
+	public function newPost1(Request $request)
 	{
 		
 		if ($request->has('submit')) {
@@ -74,14 +85,20 @@ class PostController extends Controller
 				
 				$post->save();
 			}	
-			
-		return view('post.newPost');
+			return $this->getAllHtmlTable();
+		
 	}
+
 
 	public function findID(Request $request, $id)
 	{
 		$post = Posts::find($id);
-		
+		return view('post.findPost', ['post' => $post]);
+	}
+
+	public function findID1(Request $request, $id)
+	{
+		$post = Posts::find($id);
 		
 		if ($request->has('submit')) {
 			
@@ -91,9 +108,24 @@ class PostController extends Controller
 				$post->text  = $request->text;
 				
 				$post->save();
+
 			}	
-			
-		return view('post.findPost', ['post' => $post]);
+		
+		return $this->getAllHtmlTable();
+	}
+
+	public function Delete(Request $request, $id)
+	{
+		$post = Posts::find($id);
+
+		return $this->getAllHtmlTable();
+	}
+
+	public function Delete1(Request $request, $id)
+	{
+		$post = Posts::find($id);
+		$post->delete();
+		return $this->getAllHtmlTable();
 	}
 	
 }

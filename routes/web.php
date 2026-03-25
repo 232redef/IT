@@ -19,6 +19,7 @@ Route::get('/PostController', [PostController::class, 'show']);
 Route::get('/PostController/{id}',[PostController::class,'getAll']);
 
 Route::get('/PostController/all/html',[PostController::class,'getAllHtmlTable']);
+Route::post('/PostController/all/html',[PostController::class,'getAllHtmlTable']);
 
 Route::get('/PostController/find/mass',[PostController::class,'FindMass']);
 
@@ -29,6 +30,10 @@ Route::get('/PostController/where/first',[PostController::class,'WhereFirst']);
 Route::get('/PostController/all/OrderBy/{order?}/{dir?}',[PostController::class,'orderBy']);
 
 Route::get('/PostController/post/new',[PostController::class,'newPost']);
-Route::post('/PostController/post/new',[PostController::class,'newPost']);
+Route::post('/PostController/post/new',[PostController::class,'newPost1']);
 
-Route::match(['get', 'post'], '/PostController/post/find/{id}',[PostController::class,'findID']);
+Route::get('/PostController/post/find/{id}',[PostController::class,'findID']);
+Route::post('/PostController/post/find/{id}',[PostController::class,'findID1']);
+
+Route::get('/PostController/post/delete/{id}',[PostController::class,'Delete']);
+Route::post('/PostController/post/delete/{id}',[PostController::class,'Delete1']);
