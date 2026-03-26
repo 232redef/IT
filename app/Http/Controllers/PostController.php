@@ -26,9 +26,7 @@ class PostController extends Controller
 
 	public function getAllHtmlTable()
 	{
-		
 		$posts =Posts::all();
-
 		return view('post.show', ['postsTable' => $posts]);
 	}
 	
@@ -63,14 +61,10 @@ class PostController extends Controller
 		//return view('post.show', ['posts' => $posts]);
 	}
 
-
-
-
-
 	public function newPost(Request $request)
 	{
-			
 		return view('post.newPost');
+		
 	}
 
 	public function newPost1(Request $request)
@@ -84,9 +78,11 @@ class PostController extends Controller
 				$post->text  = $request->text;
 				
 				$post->save();
-			}	
-			return $this->getAllHtmlTable();
+				
+			}
+		return $this->getAllHtmlTable();	
 		
+				
 	}
 
 
@@ -108,24 +104,53 @@ class PostController extends Controller
 				$post->text  = $request->text;
 				
 				$post->save();
-
 			}	
 		
 		return $this->getAllHtmlTable();
 	}
-
+	
 	public function Delete(Request $request, $id)
-	{
-		$post = Posts::find($id);
-
-		return $this->getAllHtmlTable();
-	}
-
-	public function Delete1(Request $request, $id)
 	{
 		$post = Posts::find($id);
 		$post->delete();
 		return $this->getAllHtmlTable();
 	}
-	
+
+	public function Delete1(Request $request, $id)
+	{
+		return $this->getAllHtmlTable();
+	}
+
+	public function EndDelete(Request $request, $id)
+	{
+		$post = Posts::onlyTrashed()->find($id);
+		$post->forceDelete();
+		return $this->SoftDelete();
+	}
+
+	public function EndDelete1(Request $request, $id)
+	{	
+		return $this->SoftDelete();
+	}
+
+	public function SoftDelete()
+	{
+		$post = Posts::onlyTrashed()->get();
+		return view('post.softdelete',['post' => $post]);
+	} 
+	public function SoftDelete1()
+	{
+		return $this->getAllHtmlTable();
+	} 
+
+	public function restore(Request $request, $id)
+	{
+		$post = Posts::onlyTrashed()->find($id);
+		$post->restore();
+		return $this->SoftDelete();
+	} 
+	public function restore1(Request $request, $id)
+	{
+		return $this->SoftDelete();
+	} 
 }

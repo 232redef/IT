@@ -37,3 +37,13 @@ Route::post('/PostController/post/find/{id}',[PostController::class,'findID1']);
 
 Route::get('/PostController/post/delete/{id}',[PostController::class,'Delete']);
 Route::post('/PostController/post/delete/{id}',[PostController::class,'Delete1']);
+
+Route::get('/PostController/post/end/delete/{id}',[PostController::class,'EndDelete']);
+Route::post('/PostController/post/end/delete/{id}',[PostController::class,'EndDelete1']);
+
+Route::get('/PostController/post/softdelete/',[PostController::class,'SoftDelete']);
+Route::post('/PostController/post/softdelete/',[PostController::class,'SoftDelete1']);
+
+
+Route::get('/PostController/post/restore/{id}',[PostController::class,'restore']);
+Route::post('/PostController/post/restore/{id}',[PostController::class,'restore1']);

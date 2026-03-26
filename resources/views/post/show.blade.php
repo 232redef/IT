@@ -23,10 +23,13 @@
 		<td>{{ $post->id }}</td>
 		<td><a href="/public/PostController/find/{{ $post->id }}">{{ $post->title }}</a></td>
 		<td>{{ $post->desc }}</td>
+		<td>{{ $post->text }}</td>
 		<td><a href="/public/PostController/post/find/{{$post -> id}}">Отредактировать</td>
-		<td><a href="/public/PostController/post/delete/{{$post -> id}}">Удалить</a></td>
+		<td><a href="/public/PostController/post/delete/{{$post -> id}}" style="color:red">Удалить</a></td>
 	</tr>
+	
 	@endforeach
 	</table>
-
+	<p><a href="/public/PostController/post/softdelete">Показать удаленные</a></p>
+	<p><a href="/public/PostController/post/new">Добавить</a></p>
 </x-layout>

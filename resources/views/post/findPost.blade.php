@@ -12,5 +12,4 @@
 	<textarea name="text">{{$post->text}}</textarea><br>
 	<input name="submit" type="submit">
     </form>
-    {{dump($post)}}
 </x-layout>
