@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\DB;
 use App\Models\Posts;
+use App\Models\users;
+use App\Models\profiles;
+
 use Illuminate\Http\Request;
 
 
@@ -153,4 +156,22 @@ class PostController extends Controller
 	{
 		return $this->SoftDelete();
 	} 
+
+	public function profile($id)
+	{
+		$profile = users::find($id);
+		$users = users::find($id)->profiles;
+		return view('post.profile', ['users' => $users, 'profile' => $profile]);
+
+	}
+	public function allprofile()
+	{
+
+		$users = users::all();
+
+		foreach ($users as $user) {
+			dump($user->profiles);
+		}
+
+	}
 }

@@ -47,3 +47,7 @@ Route::post('/PostController/post/softdelete/',[PostController::class,'SoftDelet
 
 Route::get('/PostController/post/restore/{id}',[PostController::class,'restore']);
 Route::post('/PostController/post/restore/{id}',[PostController::class,'restore1']);
+
+Route::get('/PostController/user/profile/all',[PostController::class,'allprofile']);
+Route::get('/PostController/user/profile/{id}',[PostController::class,'profile']);
+
