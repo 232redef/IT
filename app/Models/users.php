@@ -6,8 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class users extends Model
 {
+    protected $table = 'users';
     public function profiles()
     {
-        return $this->hasOne('App\Models\profiles');
+        return $this->hasOne(profiles::class, 'users_id', 'id');
     }
 }

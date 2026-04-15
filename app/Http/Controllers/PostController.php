@@ -166,12 +166,9 @@ class PostController extends Controller
 	}
 	public function allprofile()
 	{
+		$users = users::with('profiles')->get();
 
-		$users = users::all();
-
-		foreach ($users as $user) {
-			dump($user->profiles);
-		}
+		return view('post.allprofile', ['users' => $users]);
 
 	}
 }
