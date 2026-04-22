@@ -10,7 +10,7 @@
 		<td>{{ $prof->profiles->surname }}</td>
 		<td>{{ $prof->profiles->email }}</td>
 
-		<td>{{ $prof-> }}</td>
+		
 
 		
 		<td>{{ $prof->login }}</td>

@@ -4,10 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
 class countries extends Model
 {
-    public function cities()
+    public function cities(): BelongsTo
     {
-        return $this->belongsTo('App\cities');
+        return $this->belongsTo(cities::class);
     }
 }

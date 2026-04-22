@@ -51,3 +51,5 @@ Route::post('/PostController/post/restore/{id}',[PostController::class,'restore1
 Route::get('/PostController/user/profile/all',[PostController::class,'allprofile']);
 Route::get('/PostController/user/profile/{id}',[PostController::class,'profile']);
 
+Route::get('/PostController/city/country', [PostController::class, 'CountriesCity']);
+

@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\DB;
 use App\Models\Posts;
 use App\Models\users;
 use App\Models\profiles;
+use App\Models\countries;
+use App\Models\cities;
 
 use Illuminate\Http\Request;
 
@@ -67,7 +69,6 @@ class PostController extends Controller
 	public function newPost(Request $request)
 	{
 		return view('post.newPost');
-		
 	}
 
 	public function newPost1(Request $request)
@@ -81,7 +82,6 @@ class PostController extends Controller
 				$post->text  = $request->text;
 				
 				$post->save();
-				
 			}
 		return $this->getAllHtmlTable();	
 		
@@ -170,5 +170,10 @@ class PostController extends Controller
 
 		return view('post.allprofile', ['users' => $users]);
 
+	}
+	public function CountriesCity(){
+		$country = countries::with('cities')->get();
+
+		return view('post.CountryCity', ['country' => $country]);
 	}
 }
