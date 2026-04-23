@@ -8,8 +8,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class countries extends Model
 {
-    public function cities(): BelongsTo
+    protected $table = 'countries';
+    public function cities()
     {
-        return $this->belongsTo(cities::class);
+        return $this->hasOne(cities::class, 'countries_id', 'id');
     }
+
 }

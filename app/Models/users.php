@@ -11,4 +11,8 @@ class users extends Model
     {
         return $this->hasOne(profiles::class, 'users_id', 'id');
     }
+    public function City()
+    {
+        return $this->belongsTo(cities::class, 'cities_id');
+    }
 }

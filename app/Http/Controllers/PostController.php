@@ -172,8 +172,8 @@ class PostController extends Controller
 
 	}
 	public function CountriesCity(){
-		$country = countries::with('cities')->get();
-
+		$country = countries::with('cities.users')->get();
+		
 		return view('post.CountryCity', ['country' => $country]);
 	}
 }
