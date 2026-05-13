@@ -176,4 +176,73 @@ class PostController extends Controller
 		
 		return view('post.CountryCity', ['country' => $country]);
 	}
+
+
+	public function userWithCity($id)
+	{
+		$user = users::with('City')->find($id);
+		return view('post.userWithCity', ['user' => $user]);
+	}
+
+	public function allUsersWithCities()
+	{
+		$users = users::with('City')->get();
+		return view('post.allUsersWithCities', ['users' => $users]);
+	}
+
+	public function citiesWithCountries()
+	{
+		$cities = cities::with('countries')->get();
+		return view('post.citiesWithCountries', ['cities' => $cities]);
+	}
+
+	public function usersWithCitiesAndCountries()
+	{
+		$users = users::with('City.countries')->get();
+		return view('post.usersWithCitiesAndCountries', ['users' => $users]);
+	}
+
+	public function countriesWithCities()
+	{
+		$countries = countries::with('cities')->get();
+		return view('post.countriesWithCities', ['countries' => $countries]);
+	}
+
+	public function usersWithCountriesHasManyThrough()
+	{
+		$users = users::with('country')->get();
+		return view('post.usersWithCountries', ['users' => $users]);
+	}
+
+	public function productsWithCategories()
+	{
+		$products = Product::with('categories')->get();
+		return view('post.productsWithCategories', ['products' => $products]);
+	}
+
+	public function categoriesWithProducts()
+	{
+		$categories = Category::with('products')->get();
+		return view('post.categoriesWithProducts', ['categories' => $categories]);
+	}
+
+	public function eagerLoadingExamples()
+	{
+		$usersWithCities = users::with('City')->get();
+
+		$usersWithCityAndCountry = users::with('City.countries')->get();
+
+		$usersWithProfileAndCity = users::with(['profiles', 'City'])->get();
+
+		$usersWithConditionalCity = users::with(['City' => function($query) {
+			$query->whereNotNull('name');
+		}])->get();
+		
+		return view('post.eagerLoading', [
+			'usersWithCities' => $usersWithCities,
+			'usersWithCityAndCountry' => $usersWithCityAndCountry,
+			'usersWithProfileAndCity' => $usersWithProfileAndCity,
+			'usersWithConditionalCity' => $usersWithConditionalCity
+		]);
+	}
 }

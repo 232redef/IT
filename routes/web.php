@@ -5,8 +5,9 @@ use App\Http\Controllers\Task5;
 use App\Http\Controllers\Collections;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\GuestBook;
 
-use App\Models\Posts;
+
 
 Route::get('/task5', [Task5::class, 'show1']);
 
@@ -53,3 +54,25 @@ Route::get('/PostController/user/profile/{id}',[PostController::class,'profile']
 
 Route::get('/PostController/city/country', [PostController::class, 'CountriesCity']);
 
+Route::get('/PostController/user/city/{id}', [PostController::class, 'userWithCity']);
+
+Route::get('/PostController/user/city/all', [PostController::class, 'allUsersWithCities']);
+
+Route::get('/PostController/city/country/all', [PostController::class, 'citiesWithCountries']);
+
+Route::get('/PostController/user/city/country/all', [PostController::class, 'usersWithCitiesAndCountries']);
+
+Route::get('/PostController/country/city/all', [PostController::class, 'countriesWithCities']);
+
+Route::get('/PostController/user/country/through', [PostController::class, 'usersWithCountriesHasManyThrough']);
+
+Route::get('/PostController/product/category/all', [PostController::class, 'productsWithCategories']);
+
+Route::get('/PostController/category/product/all', [PostController::class, 'categoriesWithProducts']);
+
+Route::get('/PostController/eager/loading', [PostController::class, 'eagerLoadingExamples']);
+
+
+
+Route::get('/guestbook', [GuestBook::class, 'GuestBookAll']);
+Route::get('/guestbook/form', [GuestBook::class, 'GuestBookForm']);

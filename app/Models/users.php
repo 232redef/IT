@@ -15,4 +15,15 @@ class users extends Model
     {
         return $this->belongsTo(cities::class, 'cities_id');
     }
+    public function country()
+    {
+        return $this->hasOneThrough(
+            countries::class,
+            cities::class,
+            'id',
+            'id',
+            'cities_id',
+            'countries_id'
+        );
+    }
 }
