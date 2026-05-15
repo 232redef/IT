@@ -75,4 +75,12 @@ Route::get('/PostController/eager/loading', [PostController::class, 'eagerLoadin
 
 
 Route::get('/guestbook', [GuestBook::class, 'GuestBookAll']);
-Route::get('/guestbook/form', [GuestBook::class, 'GuestBookForm']);
+
+Route::get('/guestbook/form',[GuestBook::class,'GuestBookForm']);
+Route::post('/guestbook/form',[GuestBook::class,'GuestBookForm1']);
+
+
+Route::get('/guestbook/moderate',[GuestBook::class,'GuestBookModerate']);
+Route::get('/guestbook/moderate/edit/{id}',[GuestBook::class,'GuestBookModerateEdit']);
+Route::post('/guestbook/moderate/edit/{id}',[GuestBook::class,'GuestBookModerateEdit1']);
+Route::get('/guestbook/moderate/delete/{id}',[GuestBook::class,'GuestBookModerateDel']);

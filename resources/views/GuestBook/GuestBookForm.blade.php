@@ -1,7 +1,7 @@
 <x-layout>
     
 
-    <form method="POST" action="guestbook/form">
+    <form method="POST" action="">
         @csrf
         <tr>
             <td>Имя</td>
@@ -12,7 +12,7 @@
         </tr>
         <tr>
             <td>Сообщение</td>
-
+            
             <td>
                 <textarea name="message"></textarea>
             </td>

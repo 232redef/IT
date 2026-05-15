@@ -5,14 +5,12 @@
 
     <table border=1>
         <tr>
-            <th>ID</th>
             <th>Name</th>
             <th>Message</th>
             <th>Date</th>
         </tr>
         @foreach ($Book as $message)
         <tr>
-            <td>{{ $message->id}}</td>
             <td>{{ $message->name}}</td>
             <td>{{ $message->message}}</td>
             <td>{{ $message->created_at}}</td>
